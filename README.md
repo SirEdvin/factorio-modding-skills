@@ -2,16 +2,15 @@
 
 A home for reviewed, version-aware agent skills about Factorio mod development.
 
-**Status: scaffold only. There are no published skill packages to install yet.**
-`skills/.gitkeep` preserves the intended layout; it is not a skill. Test fixtures
-exist only to exercise validation and are not installable content.
+Packages are reviewed through pull requests; a feature-branch package is not
+a default-branch release. Inspect the selected revision before installing.
 
 ## Scope
 
-Future packages may cover Factorio mod-development workflows, testing, and
+Packages cover Factorio mod-development workflows, testing, and
 release hygiene. Technical guidance must be grounded in authoritative sources
 for explicit game/API versions and verified against disposable fixtures where
-possible. This scaffold makes no Factorio API or runtime-compatibility claims.
+possible. Each package states its own verification and compatibility limits.
 It ships no mods, game assets, invented technical skills, or personal runtime
 skill copies.
 
@@ -22,42 +21,43 @@ material belongs in
 
 ## Skills
 
-No skill packages are published yet. The first package must arrive through a
-reviewed pull request and add a real entry to this catalog.
+| Package | Use for |
+|---|---|
+| [factorio-runtime-probes](skills/factorio-runtime-probes/SKILL.md) | Preflight version-specific LuaObject accesses, retain reusable test harnesses, and distinguish probe failures from mod failures. |
 
 ## Layout
 
 ```text
-skills/                  # Future independent skills/<name>/SKILL.md packages
+skills/                  # Independent skills/<name>/SKILL.md packages
 scripts/                 # Repository validator and synthetic regression tests
 .github/workflows/       # Read-only validation CI
 CONTRIBUTING.md           # Authoring, provenance, validation, and PR policy
 LICENSE                  # MIT
 ```
 
-No grouping manifest or release is advertised before packages exist.
+Packages are discovered directly from their directories; no grouping manifest is required.
 
-## Installation (after skills are published)
+## Discovery and installation
 
-**The commands below are future usage templates, not currently working package
-installations.** Wait for an actual catalog entry, inspect its content and
-license, then set `SKILL_NAME` to its exact directory name. Choose the intended
-agent/profile and installation scope; an installation modifies that target.
-The POSIX shell guards below prevent an unset package name from being used.
+Select `factorio-runtime-probes` from the catalog. Default-branch commands below
+require that the package PR has been merged. For pre-merge review, list a local
+checkout with `npx skills add . --list --full-depth`, or use an immutable GitHub
+commit URL rather than assuming a slash-containing branch URL resolves correctly.
+Choose the intended agent/profile; installation modifies that target.
 
 With [Hermes](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills):
 
 ```sh
-hermes skills inspect "SirEdvin/factorio-modding-skills/skills/${SKILL_NAME:?Set SKILL_NAME to a published package}"
-hermes skills install "SirEdvin/factorio-modding-skills/skills/${SKILL_NAME:?Set SKILL_NAME to a published package}"
+hermes skills inspect SirEdvin/factorio-modding-skills/skills/factorio-runtime-probes
+hermes skills install SirEdvin/factorio-modding-skills/skills/factorio-runtime-probes
 ```
 
-Optional Hermes tap registration and discovery, once the catalog is populated
+Optional Hermes tap registration and discovery
 (registration changes local tap configuration):
 
 ```sh
 hermes skills tap add SirEdvin/factorio-modding-skills
-hermes skills search "${SKILL_NAME:?Set SKILL_NAME to a published package}"
+hermes skills search factorio-runtime-probes
 ```
 
 With the [skills CLI](https://github.com/vercel-labs/skills), list before installing
@@ -65,13 +65,13 @@ and select an agent/scope interactively rather than installing to every agent:
 
 ```sh
 npx skills add SirEdvin/factorio-modding-skills --list --full-depth
-npx skills add SirEdvin/factorio-modding-skills --skill "${SKILL_NAME:?Set SKILL_NAME to a published package}"
+npx skills add SirEdvin/factorio-modding-skills --skill factorio-runtime-probes
 ```
 
 Review the CLI version before executing downloaded tooling. Multi-file packages
 must be installed from a repository package path, not a raw `SKILL.md` URL.
-End-to-end discovery and installation are intentionally deferred until real
-packages exist; this scaffold does not claim those checks have passed.
+Listing is not installation. No runtime installation or gameplay verification
+is implied by successful discovery; consult the package's validation boundary.
 
 ## Validate
 
@@ -82,6 +82,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
 .venv/bin/python -m pip check
 .venv/bin/python -m unittest discover -s scripts -p 'test_*.py' -v
+.venv/bin/python -m unittest discover -s skills/factorio-runtime-probes/scripts -p 'test_*.py' -v
 .venv/bin/python scripts/validate_skills.py
 git diff --check
 ```
