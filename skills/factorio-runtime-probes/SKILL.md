@@ -16,6 +16,12 @@ download paid assets, change credentials, or weaken acceptance checks.
 
 ## Procedure
 
+Before choosing scenarios, name the project-owned behavior and distinguish a
+focused retry witness from final acceptance. Pack integration does not implicitly
+authorize debugging or changing upstream gameplay. Read the
+[pack acceptance boundary](references/pack-acceptance.md) when upstream mods,
+patched diagnostic copies or seeded progression are involved.
+
 1. **Identify the exact engine and inputs.** Record the executable version,
    enabled mod IDs/versions, startup settings and tested source revision or
    content hashes. Separate base/headless availability from Space Age content
