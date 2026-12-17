@@ -37,7 +37,8 @@ permission to change dependencies.
    compatibility hook is a new candidate requiring the relevant checks again.
 4. After changing project code, harness setup, dependency bytes or configuration,
    identify the new candidate. Re-run the smallest faithful failing witness, then
-   the required matrix on that candidate. Reuse earlier results only when their
+   the required matrix only when authorized. For a diagnostic, report pending
+   coverage and stop. Reuse earlier results only when their
    tested inputs and assertions remain applicable; say exactly what was reused.
    A passing sibling lane does not retroactively validate another lane's old runs.
 
@@ -82,7 +83,7 @@ Use these synthetic cases to review the policy; they are not Factorio executions
   acceptance until the required unmodified/new authorized candidate is tested.
 - Research granted during setup: downstream trigger checks may be valid; natural
   research reachability is not established by that run.
-- Focused witness passes after a repair: proceed to the required matrix; do not
+- Focused witness passes after a repair: expand only within approved scope. Never
   close the broader acceptance contract with that one witness.
 - Earlier lane passed with modified inputs, later sibling passed with original
   inputs: report both provenance records, not a retroactive clean pass for the lane.
