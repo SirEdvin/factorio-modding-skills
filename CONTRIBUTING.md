@@ -59,11 +59,12 @@ an empty `.gitkeep`). It does not silently ignore malformed or hidden directorie
 Missing `SKILL.md`, unexpected top-level files, malformed frontmatter, broken
 local links, and escaping links fail the check.
 
-Validation does not execute skill scripts, fetch external links, check anchor
+The structural validator does not execute skill scripts, fetch external links, check anchor
 names, inspect inline-code paths or raw HTML links, scan secrets, or prove domain
 correctness. Include separate evidence for those concerns when relevant. CI runs
 on pull requests with a read-only token, without repository secrets or publishing
-steps. Do not replace `pull_request` with privileged execution of untrusted code.
+steps. CI separately runs the helper tests and checks the published README
+catalog against a nonempty package set. Do not replace `pull_request` with privileged execution of untrusted code.
 
 For validator changes, add a regression test that fails before the fix and passes
 after it. Keep the two boundary cases covered: no packages yet and a real valid

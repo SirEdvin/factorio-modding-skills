@@ -91,13 +91,15 @@ On Windows use `.venv\Scripts\python.exe` instead of `.venv/bin/python`.
 If your shell injects `PYTHONPATH` or `PYTHONHOME`, unset them for these commands
 so the environment cannot accidentally reuse unrelated installed dependencies.
 
-An empty scaffold prints `OK: 0 skill packages (empty scaffold)` and succeeds.
-When packages are added, the same command automatically validates every direct
+The standalone structural validator accepts an empty scaffold. The separate
+catalog test requires a populated checkout, and CI also runs the helper suite.
+An empty scaffold passed to the validator prints `OK: 0 skill packages (empty scaffold)` and succeeds.
+In a populated repository it validates every direct
 package directory using pinned [skills-ref](https://pypi.org/project/skills-ref/)
 and additional package-boundary checks. It rejects incomplete packages instead
 of treating them as an empty repository. CI tests Python 3.12 and 3.14.
 
-Checks cover frontmatter, naming, raw string metadata, symlinks, alternate
+Structural checks cover frontmatter, naming, raw string metadata, symlinks, alternate
 entrypoints, and package-local CommonMark links in Markdown files. They do not
 execute skill scripts, test domain APIs, fetch external URLs, inspect raw HTML
 or inline-code paths, validate anchor names, or perform a security audit.

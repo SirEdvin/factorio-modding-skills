@@ -4,7 +4,7 @@ description: Use when writing or reviewing Factorio runtime test probes. Preflig
 license: MIT
 compatibility: Factorio runtime documentation and an authorized isolated test installation; Python 3 for the documentation lookup example.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Factorio runtime probes
@@ -55,14 +55,15 @@ patched diagnostic copies or seeded progression are involved.
    harness parsing/setup errors, missing real dependencies and product behavior
    failures. Patch the probe when it is wrong; do not change production behavior
    to satisfy a broken instrument. Re-run the failing witness after the patch,
-   then the full required matrix once the probe works. Record intervening changes
+   then stop for a diagnostic-only request. Run the required matrix only for
+   authorized acceptance. List unrun checks. Record intervening changes
    so a necessary re-test is not mistaken for an unchanged retry loop.
 7. **Verify behavior, not just structure.** Prototype properties can support a
    structural assertion but do not replace runtime evidence. For an electric
    transfer integration, separately test stopped transfer without power,
-   transfer with power, and the required fluid/energy behavior. Include absent
-   optional mod, supported default, explicit overrides and absent/renamed setting
-   cases. Apply compatibility edits only after positively recognizing the
+   transfer with power, and the required fluid/energy behavior. For an authorized compatibility
+   matrix include the absent optional mod, supported default, explicit overrides
+   and absent/renamed settings. Apply compatibility edits only after positively recognizing the
    supported mode; an unknown setting must not silently activate the integration.
 8. **Separate evidence levels in the handoff.** Distinguish JSON/static checks,
    data-stage startup, a synthetic fixture, and a real upstream-mod runtime test.
@@ -73,6 +74,12 @@ patched diagnostic copies or seeded progression are involved.
 
 ## Verification and failure handling
 
+- Before launch, choose a fresh run ID, empty output location, expected scenario
+  IDs and assertions, and a bounded deadline. Require a clean engine exit **and**
+  exactly one explicit terminal pass per requested scenario for that run, after
+  all expected assertions ran. Treat timeouts, missing/duplicate/stale results,
+  or conflicting errors as failures of verification. Test the parser with each
+  negative case. Never infer a pass from silence or the process exit code alone.
 - Capture the full engine log in a durable file; return an exit code, relevant
   bounded failure excerpt, scenario ID and log locator. Preserve the engine's
   nonzero status even when a formatting or summary command succeeds afterward.

@@ -13,6 +13,10 @@ From this package root, with `RUNTIME_API` set to the exact documentation file:
 ```sh
 python3 scripts/lookup_member.py "$RUNTIME_API" LuaEntity name
 python3 scripts/lookup_member.py "$RUNTIME_API" LuaEntity valid
+python3 scripts/lookup_member.py "$RUNTIME_API" LuaInventory index --kind attribute
+python3 scripts/lookup_member.py "$RUNTIME_API" LuaInventory index --kind operator
+python3 scripts/lookup_member.py "$RUNTIME_API" LuaInventory length --kind operator
+python3 scripts/lookup_member.py "$RUNTIME_API" LuaSurface create_entity --max-bytes 80000
 ```
 
 The [lookup helper](../scripts/lookup_member.py) supports runtime JSON format 6,
@@ -22,6 +26,13 @@ engine operations. Its default 12,000-byte output budget fails explicitly rather
 than truncating the contract; raise `--max-bytes` deliberately for a long entry.
 Unknown classes/members, wrong stage/schema and inheritance cycles fail nonzero.
 It is not a full JSON-schema validator and loads the document in memory.
+
+By default only attributes and methods are searched, nearest class first.
+Select `--kind method`, `--kind attribute` or `--kind operator` explicitly for
+ambiguous names. On [LuaInventory](https://lua-api.factorio.com/2.1.25/classes/LuaInventory.html),
+`index` as an attribute identifies the inventory; the operator accesses a slot.
+The last example deliberately raises the UTF-8 budget for a large contract;
+store it locally and inspect selected fields. The budget includes the newline.
 
 Inspect the returned description, parameter types, optionality, restrictions and
 referenced concepts before using the member. Documentation membership is not
